@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #000000;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            color: #f5f5f5;
+            line-height: 1.4;
+        }
+
+        .main-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+            padding: 20px;
+            gap: 60px;
+        }
+
+        .phone-image {
+            display: none;
+        }
+
+        @media (min-width: 875px) {
+            .phone-image {
+                display: block;
+                margin-top: 48px;
+            }
+            .phone-image img {
+                height: 470px;
+            }
+        }
+
+        .right-container {
+            max-width: 350px;
+            width: 100%;
+        }
+
+        /* Login box */
+        .login-box {
+            background-color: #000000;
+            border: 1px solid #000000;
+            border-radius: 8px;
+            padding: 20px 40px;
+            margin-bottom: 10px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .logo {
+            margin: 22px auto 12px;
+        }
+
+        .logo img {
+            width: 175px;
+            filter: brightness(0) invert(1);
+        }
+
+        /* Form styling */
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            margin-top: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 6px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 8px;
+            background: #121212;
+            border: 1px solid #333333;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #f5f5f5;
+            height: 44px;
+        }
+
+        .form-group input:focus {
+            border-color: #555555;
+            outline: none;
+        }
+
+        .login-btn {
+            background-color: #0095F6;
+            color: #B2B2B3;
+            border: none;
+            border-radius: 8px;
+            padding: 7px 16px;
+            font-weight: 600;
+            font-size: 14px;
+            margin: 8px 0;
+            cursor: pointer;
+            height: 30px;
+            width: 100%;
+        }
+
+        .login-btn:hover {
+            background-color: #1877f2;
+        }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 16px 0;
+            color: #8e8e8e;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .divider::before, .divider::after {
+            content: "";
+            flex: 1;
+            border-bottom: 1px solid #333333;
+            margin: 0 10px;
+        }
+
+        /* Facebook login */
+        .social-login {
+            margin: 8px 0;
+        }
+
+        .fb-login {
+            background: none;
+            border: none;
+            color: #3579EA;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .fb-login i {
+        font-size: 24px;
+        border-radius: 50%; /* جعل الأيقونة دائرية تمامًا */
+        background: black; /* إضافة خلفية زرقاء */
+        color: #0095F6; /* تغيير لون الأيقونة إلى أبيض */
+        width: 24px; /* تحديد عرض ثابت */
+        height: 24px; /* تحديد ارتفاع ثابت */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2px; /* تعديل التباعد الداخلي */
+    }
+
+        /* Forgot password */
+        .forgot-password {
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            margin: 13px 0;
+            display: inline-block;
+        }
+
+        /* Signup box */
+        .signup-box {
+            background-color: #000000;
+            border: 1px solid #000000;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            width: 100%;
+            text-align: center;
+            font-size: 14px;
+            color: #f5f5f5;
+        }
+
+        .signup-box a {
+            color: #0095f6;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* Footer */
+        footer {
+            max-width: 935px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .footer-links a {
+            color: #8e8e8e;
+            font-size: 12px;
+            text-decoration: none;
+            margin: 0 8px 12px;
+        }
+
+        .language-selector {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            color: #8e8e8e;
+            font-size: 12px;
+        }
+
+        .language-selector select {
+            border: none;
+            background: none;
+            color: #8e8e8e;
+            font-size: 12px;
+        }
+
+        footer p {
+            color: #8e8e8e;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="phone-image">
+            <img src="https://l.top4top.io/p_3457bv9yp1.png" alt="Instagram phone screens">
+        </div>
+        
+        <div class="right-container">
+            <div class="login-box">
+                <div class="logo">
+                    <img src="https://www.instagram.com/static/images/web/logged_out_wordmark.png/7a252de00b20.png" alt="Instagram">
+                </div>
+                
+                <form class="login-form" action="/login" method="POST">
+    <div class="form-group">
+        <input type="text" name="username" placeholder="Phone number, username, or email" required>
+    </div>
+    <div class="form-group">
+        <input type="password" name="password" placeholder="Password" required>
+    </div>
+    <button type="submit" class="login-btn">Log in</button>
+                    
+                    <div class="divider">
+                        <span>OR</span>
+                    </div>
+                    
+                    <div class="social-login">
+                        <button type="button" class="fb-login">
+                            <svg aria-label="Log in with Facebook" class="x1lliihq x1n2onr6 x173jzuc" fill="currentColor" height="20" role="img" viewBox="0 0 16 16" width="20"><title>Log in with Facebook</title><g clip-path="url(#a)"><path d="M8 0C3.6 0 0 3.6 0 8c0 4 2.9 7.3 6.8 7.9v-5.6h-2V8h2V6.2c0-2 1.2-3.1 3-3.1.9 0 1.8.2 1.8.2v2h-1c-1 0-1.3.6-1.3 1.3V8h2.2l-.4 2.3H9.2v5.6C13.1 15.3 16 12 16 8c0-4.4-3.6-8-8-8Z" fill="currentColor"></path></g><defs><clipPath id="a"><rect fill="currentColor" height="16" width="16"></rect></clipPath></defs></svg> Log in with Facebook
+                        </button>
+                        
+                    </div>
+                    
+                    <a href="#" class="forgot-password">Forgot password?</a>
+                </form>
+            </div>
+            
+            <div class="signup-box">
+                <p>Don't have an account? <a href="#">Sign up</a></p>
+            </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-links">
+            <a href="#">Meta</a>
+            <a href="#">About</a>
+            <a href="#">Blog</a>
+            <a href="#">Jobs</a>
+            <a href="#">Help</a>
+            <a href="#">API</a>
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Locations</a>
+            <a href="#">Instagram Lite</a>
+            <a href="#">Threads</a>
+            <a href="#">Contact Uploading & Non-Users</a>
+            <a href="#">Meta Verified</a>
+        </div>
+        <div class="language-selector">
+            <select>
+                <option>English</option>
+                <option>Español</option>
+                <option>Français</option>
+                <option>العربية</option>
+            </select>
+            <span>© 2025 Instagram from Meta</span>
+        </div>
+    </footer>
+</body>
+</html>

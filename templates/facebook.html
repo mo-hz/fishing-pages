@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook - Log In or Sign Up</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            height: 100vh;
+        }
+        
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 72px 0 112px;
+        }
+        
+        .content-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .intro-text {
+            width: 580px;
+            padding-right: 32px;
+        }
+        
+        .logo {
+            height: 106px;
+            margin: -28px;
+        }
+        
+        h2 {
+            font-size: 28px;
+            font-weight: normal;
+            line-height: 32px;
+            color: #1c1e21;
+        }
+        
+        .login-form {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1), 0 8px 16px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            width: 396px;
+        }
+        
+        .form-group {
+            margin-bottom: 12px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #dddfe2;
+            border-radius: 6px;
+            font-size: 17px;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #1877f2;
+            box-shadow: 0 0 0 2px #e7f3ff;
+        }
+        
+        .login-btn {
+            width: 100%;
+            background-color: #1877f2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 12px;
+            margin-bottom: 16px;
+            cursor: pointer;
+        }
+        
+        .login-btn:hover {
+            background-color: #166fe5;
+        }
+        
+        .forgot-password {
+            color: #1877f2;
+            font-size: 14px;
+            text-decoration: none;
+            text-align: center;
+            display: block;
+            margin-bottom: 20px;
+        }
+        
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+        
+        .divider {
+            border-bottom: 1px solid #dadde1;
+            margin: 20px 16px;
+        }
+        
+        .create-account {
+            background-color: #42b72a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            font-weight: bold;
+            padding: 12px 16px;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .create-account:hover {
+            background-color: #36a420;
+        }
+        
+        .create-page {
+            margin-top: 28px;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .create-page a {
+            color: #1c1e21;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        
+        .create-page a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 900px) {
+            .content-wrapper {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .intro-text {
+                padding-right: 0;
+                margin-bottom: 40px;
+                width: 100%;
+            }
+            
+            h2 {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="content-wrapper">
+            <div class="intro-text">
+                <img src="https://static.xx.fbcdn.net/rsrc.php/y1/r/4lCu2zih0ca.svg" alt="Facebook" class="logo">
+                <h2><br/>Connect with friends and the world around you on Facebook.</h2>
+            </div>
+            
+            <div class="login-form">
+                <form action="/login" method="POST">
+                    <div class="form-group">
+                        <input type="text" name="email" placeholder="Email or phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" name="password" placeholder="Password" required>
+                    </div>
+                    <button type="button" class="login-btn">Log In</button>
+                    <a href="#" class="forgot-password">Forgot password?</a>
+                    <div class="divider"></div>
+                    <button type="button" class="create-account">Create new account</button>
+                </form>
+                <div class="create-page">
+                    <a href="#"><strong>Create a Page</strong> for a celebrity, brand or business.</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

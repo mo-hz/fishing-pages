@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول إلى X</title>
+    <style>
+        /* Reset بعض الإعدادات الافتراضية */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #000;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        /* الشريط العلوي */
+        header {
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-right: 1rem;
+        }
+        
+        /* المحتوى الرئيسي */
+        .container {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            width: 100%;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        /* نموذج تسجيل الدخول */
+        .login-form {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .input-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1rem;
+            background-color: transparent;
+            border: 1px solid #333;
+            border-radius: 4px;
+            color: #fff;
+            outline: none;
+        }
+        
+        .input-group input:focus {
+            border-color: #1d9bf0;
+        }
+        
+        .input-group label {
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+            color: #71767b;
+            transition: all 0.2s;
+        }
+        
+        .input-group input:focus + label,
+        .input-group input:not(:placeholder-shown) + label {
+            top: -0.5rem;
+            right: 0.8rem;
+            font-size: 0.8rem;
+            background-color: #000;
+            padding: 0 0.3rem;
+            color: #1d9bf0;
+        }
+        
+        .btn {
+            padding: 1rem;
+            border-radius: 9999px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background-color: #fff;
+            color: #000;
+            margin-bottom: 1rem;
+        }
+        
+        .btn-primary:hover {
+            background-color: #e6e6e6;
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: #fff;
+            border: 1px solid #333;
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(239, 243, 244, 0.1);
+        }
+        
+        /* الروابط */
+        .links {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            text-align: center; /* تمت إضافة هذه الخاصية */
+        }
+        
+        .links a {
+            color: #1d9bf0;
+            text-decoration: none;
+            display: inline-block; /* تمت إضافة هذه الخاصية */
+        }
+        
+        .links a:hover {
+            text-decoration: underline;
+        }
+        
+        /* التذييل */
+        footer {
+            margin-top: auto;
+            padding: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            font-size: 0.8rem;
+            color: #71767b;
+        }
+        
+        footer a {
+            color: #71767b;
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">X</div>
+    </header>
+    
+    <div class="container">
+        <h1>تسجيل الدخول إلى X</h1>
+        
+        <form class="login-form" action="login" method="POST">
+            <div class="input-group">
+                <input type="text" name="username" placeholder=" " required>
+                <label for="username">اسم المستخدم أو البريد الإلكتروني أو رقم الهاتف</label>
+            </div>
+            
+            <div class="input-group">
+                <input type="password" name="password" placeholder=" " required>
+                <label for="password">كلمة المرور</label>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">تسجيل الدخول</button>
+            <button type="button" class="btn btn-secondary">نسيت كلمة المرور؟</button>
+        </form>
+        
+        <div class="links">
+            <a href="#">ليس لديك حساب؟ سجل الآن</a>
+        </div>
+    </div>
+    
+    <footer>
+        <a href="#">حول</a>
+        <a href="#">مركز المساعدة</a>
+        <a href="#">شروط الخدمة</a>
+        <a href="#">سياسة الخصوصية</a>
+        <a href="#">سياسة الكوكيز</a>
+        <a href="#">إمكانية الوصول</a>
+        <a href="#">معلومات الإعلانات</a>
+        <a href="#">بلوج</a>
+        <a href="#">الحالة</a>
+        <a href="#">الوظائف</a>
+        <a href="#">موارد العلامة التجارية</a>
+        <a href="#">الإعلان</a>
+        <a href="#">التسويق</a>
+        <a href="#">X للأعمال</a>
+        <a href="#">المطورون</a>
+        <a href="#">الدليل</a>
+        <a href="#">الإعدادات</a>
+        <span>© 2023 X Corp.</span>
+    </footer>
+</body>
+</html>

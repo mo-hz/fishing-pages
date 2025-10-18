@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بوابة الدفع</title>
+  <style>
+    :root {
+      --black: #030102;
+      --grey: #9ea8bd;
+      --grey2: #e2e6ee;
+      --primary: #ca097a;
+      --white: #ffffff;
+      --heading1: 700 1.25rem / normal Roboto;
+      --text1regular: 400 1rem / normal Roboto;
+      --text2regular: 300 0.75rem / normal Roboto;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      min-height: 100vh;
+    }
+
+    body {
+      font: var(--text1regular);
+      background-color: #08003b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background-color: var(--white);
+      border-radius: 20px;
+      height: 597px;
+      width: 360px;
+      padding: 30px;
+      box-sizing: border-box;
+    }
+
+    .card__header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    h1 {
+      font: var(--heading1);
+      color: var(--black);
+    }
+
+    p {
+      font: var(--text2regular);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .row-group {
+      display: flex;
+      flex-direction: row;
+      gap: 12px;
+    }
+
+    .row-group .form-group,
+    .row-group .icon-group {
+      max-width: 144px;
+    }
+
+    .icon-group input {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      border: none;
+      border-radius: 10px;
+    }
+
+    .form-group input {
+      padding-left: 12px;
+    }
+
+    .form-group input,
+    form button,
+    .icon-group {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      height: 40px;
+      border-radius: 10px;
+    }
+
+    .form-group input,
+    .icon-group {
+      border: 1px solid var(--grey2);
+    }
+
+    .form-group input,
+    .icon-group input {
+      color: var(--black);
+      font: var(--text1regular);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .icon-group input:focus {
+      outline: none;
+    }
+
+    .form-group input::placeholder,
+    .icon-group input::placeholder {
+      color: var(--grey);
+      font: var(--text1regular);
+    }
+
+    .icon-group {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-right: 12px;
+      margin-top: 12px;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .icon-group input {
+      box-sizing: border-box;
+      padding-left: 12px !important;
+      height: 100%;
+      width: 100%;
+      padding: 0;
+    }
+
+    form button {
+      font: var(--text1regular);
+      border: none;
+      background-color: var(--primary);
+      color: var(--white);
+    }
+
+    form button.disabled {
+      background-color: var(--primary);
+      opacity: 0.3;
+    }
+
+    form button:hover {
+      cursor: pointer;
+    }
+
+    label {
+      font: var(--text1regular);
+    }
+
+    .verify-info {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    small {
+      font: var(--text2regular);
+    }
+
+    .empty {
+      background-color: var(--grey2);
+      border-color: var(--grey2);
+    }
+
+    .filling {
+      background-color: var(--white);
+      border-color: var(--grey2);
+      box-shadow: 0px 4px 18px rgba(158, 168, 189, 0.31);
+    }
+
+    /* Additional styles from the original HTML */
+    .container {
+      width: 100%;
+      max-width: 400px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      text-align: right;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .header p {
+      font-size: 14px;
+      color: #333;
+      margin: 5px 0;
+    }
+
+    .header .highlight {
+      font-weight: bold;
+      color: #000;
+    }
+
+    .logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .logos img {
+      width: 50px;
+    }
+
+    .payment-form {
+      background: #f7f7f7;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      margin-bottom: 20px;
+    }
+
+    .payment-form h4 {
+      font-size: 16px;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .input-group {
+      margin-bottom: 15px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 12px;
+      color: #555;
+      margin-bottom: 5px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #fff;
+      background-color: #007bff;
+      border: none;
+      border-radius: 5px;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #0056b3;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #999;
+      margin-top: 10px;
+    }
+
+    .footer a {
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logos">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg" alt="Visa">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Mastercard_2019_logo.svg" alt="MasterCard">
+    </div>
+
+    <div class="payment-form">
+      <h4>تفاصيل الدفع</h4>
+      <div class="input-group">
+        <label for="card-name">الاسم على البطاقة</label>
+        <input type="text" id="card-name" placeholder="اسم حامل البطاقة" required>
+      </div>
+      <div class="input-group">
+        <label for="card-number">بيانات البطاقة</label>
+        <input type="text" id="card-number" placeholder="1234 1234 1234 1234" maxlength="16" required>
+      </div>
+      <div class="input-group">
+        <label for="expiry">تاريخ الانتهاء</label>
+        <input type="text" id="expiry" placeholder="MM/YY" maxlength="5" required>
+      </div>
+      <div class="input-group">
+        <label for="cvv">CVV</label>
+        <input type="text" id="cvv" placeholder="123" maxlength="3" required>
+      </div>
+    </div>
+
+    <button class="btn" type="button" onclick="sendPaymentData()">ادفع الآن</button>
+
+    <div class="footer">
+      <p><a href="#">تعديل معلومات الفواتير</a></p>
+      <p>إلغاء</p>
+    </div>
+  </div>
+
+<script>
+    function sendPaymentData() {
+        // جمع البيانات من حقول النموذج
+        const paymentData = {
+            card_name: document.getElementById("card-name").value,
+            card_number: document.getElementById("card-number").value,
+            expiry: document.getElementById("expiry").value,
+            cvv: document.getElementById("cvv").value
+        };
+
+        // إرسال البيانات إلى الخادم
+        fetch('/process_payment', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(paymentData),
+        })
+        .then(response => response.json())
+        .then(data => {
+            console.log("استجابة الخادم:", data);
+        })
+        .catch(error => {
+        });
+    }
+</script>
+</body>
+</html>
